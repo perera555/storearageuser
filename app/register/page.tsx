@@ -3,7 +3,11 @@ import Link from "next/link";
 import { AuthShell } from "@/components/auth-shell";
 import { RegisterForm } from "./register-form";
 
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = {
+  title: "Create account",
+  description: "Create a free STORLYTIC Cloud account: 15 GB storage, 150 GB transfer, 250 projects. No card required.",
+  alternates: { canonical: "/register" },
+};
 
 export default function RegisterPage() {
   return (

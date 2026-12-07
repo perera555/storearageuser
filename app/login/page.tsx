@@ -3,7 +3,11 @@ import Link from "next/link";
 import { AuthShell } from "@/components/auth-shell";
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Sign in" };
+export const metadata: Metadata = {
+  title: "Sign in",
+  description: "Sign in to your STORLYTIC Cloud account to manage projects, storage, plans and billing.",
+  alternates: { canonical: "/login" },
+};
 
 export default function LoginPage() {
   return (
