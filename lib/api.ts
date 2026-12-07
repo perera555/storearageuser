@@ -1,4 +1,4 @@
-import { cookies } from "next/headers";
+import { cookies, headers as requestHeaders } from "next/headers";
 
 export const SESSION_COOKIE = "stl_user";
 const BACKEND_URL = (process.env.BACKEND_URL ?? "http://localhost:4000").replace(/\/$/, "");
@@ -14,6 +14,17 @@ export async function api<T>(
   let token = init.token;
   if (token === undefined && init.auth !== false) token = (await cookies()).get(SESSION_COOKIE)?.value ?? null;
   if (token) headers.Authorization = `Bearer ${token}`;
+  // Forward the visitor's IP (signed with the shared PROXY_SECRET) so the backend can rate-limit per visitor.
+  if (process.env.PROXY_SECRET) {
+    const h = await requestHeaders();
+    const ip = h.get("x-real-ip") ?? h.get("x-forwarded-for")?.split(",")[0]?.trim();
+    if (ip) {
+      headers["x-client-ip"] = ip;
+      headers["x-proxy-secret"] = process.env.PROXY_SECRET;
+    }
+    const ua = h.get("user-agent");
+    if (ua) headers["x-client-user-agent"] = ua.slice(0, 300);
+  }
   if (init.body !== undefined) headers["Content-Type"] = "application/json";
 
   try {

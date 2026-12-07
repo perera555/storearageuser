@@ -3,6 +3,7 @@ import { IconGift, IconLogout } from "@/components/icons";
 import { logout } from "@/app/actions/auth";
 import { getWorkspace } from "@/lib/session";
 import { DashboardNav } from "./nav";
+import { VerifyBanner } from "./verify-banner";
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const data = await getWorkspace();
@@ -55,7 +56,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-6xl px-5 py-8 lg:px-10 lg:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
+        {!data.user.emailVerified && <VerifyBanner email={data.user.email} />}
+        {children}
+      </main>
     </div>
   );
 }

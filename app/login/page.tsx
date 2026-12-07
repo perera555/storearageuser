@@ -13,6 +13,9 @@ export default function LoginPage() {
   return (
     <AuthShell title="Welcome back" subtitle="Sign in to manage your projects and storage.">
       <LoginForm />
+      <p className="mt-4 text-right text-sm">
+        <Link href="/forgot-password" className="text-slate-400 hover:text-teal-200">Forgot password?</Link>
+      </p>
       <p className="mt-6 text-center text-sm text-slate-400">
         New to STORLYTIC?{" "}
         <Link href="/register" className="font-medium text-teal-300 hover:text-teal-200">

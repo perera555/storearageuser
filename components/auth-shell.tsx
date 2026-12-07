@@ -11,7 +11,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
         </div>
         <div className="relative mt-auto max-w-md">
           <h2 className="text-4xl font-bold leading-tight text-white">
-            Your apps, files and media — <span className="text-gradient">one dashboard.</span>
+            Your files and projects — <span className="text-gradient">one dashboard.</span>
           </h2>
           <ul className="mt-8 space-y-3 text-slate-300">
             {["15 GB of private file storage free", "Add more storage any time", "Clear limits, no surprise bills"].map((t) => (

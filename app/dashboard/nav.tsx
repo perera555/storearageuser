@@ -2,13 +2,14 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconBox, IconCard, IconFolder, IconGrid } from "@/components/icons";
+import { IconBox, IconCard, IconFolder, IconGrid, IconShield } from "@/components/icons";
 
 const LINKS = [
   { href: "/dashboard", label: "Overview", icon: IconGrid },
   { href: "/dashboard/projects", label: "Projects", icon: IconFolder },
   { href: "/dashboard/storage", label: "Storage", icon: IconBox },
   { href: "/dashboard/billing", label: "Plans & Billing", icon: IconCard },
+  { href: "/dashboard/settings", label: "Security", icon: IconShield },
 ] as const;
 
 export function DashboardNav() {
