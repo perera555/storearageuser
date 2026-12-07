@@ -57,7 +57,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
       </aside>
 
       <main className="mx-auto w-full max-w-6xl px-5 py-8 lg:px-10 lg:py-10">
-        {!data.user.emailVerified && <VerifyBanner email={data.user.email} />}
+        {!data.user.emailVerified && data.user.verificationRequired && <VerifyBanner email={data.user.email} />}
         {children}
       </main>
     </div>

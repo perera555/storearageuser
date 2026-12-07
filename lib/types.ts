@@ -23,7 +23,7 @@ export type Addon = {
 export type Meter = { used: number; limit: number; percent: number; alert: number | null };
 
 export type WorkspaceSummary = {
-  user: { id: string; email: string; name: string; role: string; emailVerified: boolean };
+  user: { id: string; email: string; name: string; role: string; verificationRequired?: boolean; emailVerified: boolean };
   role?: "OWNER" | "ADMIN" | "MEMBER" | "VIEWER";
   workspace: {
     id: string;

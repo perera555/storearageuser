@@ -19,6 +19,11 @@ export default async function NewProjectPage() {
         <p className="mt-1 text-sm text-slate-400">Import a Git repository, check the detected settings, and deploy.</p>
       </div>
 
+      {status && !status.deploymentsEnabled && (
+        <p className="rounded-xl border border-amber-300/25 bg-amber-400/10 px-4 py-3 text-sm text-amber-100">
+          Deployments are coming soon: STORLYTIC build servers are not online yet. You can explore the import flow, but nothing will be built or hosted until then.
+        </p>
+      )}
       {status && !status.connected && (
         <div className="card flex flex-wrap items-center gap-4 p-5">
           <span className="grid size-11 place-items-center rounded-xl bg-white/5 text-teal-300"><IconGit className="size-5" /></span>
