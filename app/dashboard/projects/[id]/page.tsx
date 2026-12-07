@@ -41,6 +41,14 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
         </div>
       </div>
 
+      {project.repoFullName && project.gitStatus && project.gitStatus !== "CONNECTED" && (
+        <div className="rounded-2xl border border-rose-400/30 bg-rose-500/10 p-4 text-sm">
+          <p className="font-semibold text-rose-100">GitHub {project.gitStatus === "SUSPENDED" ? "access suspended" : "disconnected"}: deployments are paused</p>
+          <p className="mt-1 text-rose-100/80">{project.gitStatusReason}</p>
+          <p className="mt-1 text-xs text-rose-100/60">Give the STORLYTIC GitHub App access to this repository again (GitHub page → Manage repositories), or reconnect GitHub.</p>
+        </div>
+      )}
+
       <nav className="flex gap-1 overflow-x-auto border-b border-line text-sm">
         {TABS.map(([k, label]) => (
           <Link key={k} href={`?tab=${k}`} className={`whitespace-nowrap px-4 py-2.5 ${tab === k ? "border-b-2 border-teal-300 text-white" : "text-slate-400 hover:text-white"}`}>{label}</Link>
@@ -65,6 +73,10 @@ export default async function ProjectPage({ params, searchParams }: PageProps<"/
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <dt className="text-slate-500">Repository</dt>
               <dd className="truncate text-white">{project.repoUrl ? <a href={project.repoUrl} target="_blank" rel="noreferrer" className="hover:underline">{project.repoFullName}</a> : project.repoFullName ?? "—"}</dd>
+              <dt className="text-slate-500">GitHub connection</dt>
+              <dd className={project.gitStatus && project.gitStatus !== "CONNECTED" ? "text-rose-300" : "text-emerald-300"}>
+                {!project.repoFullName ? "—" : project.gitStatus === "SUSPENDED" ? "Suspended" : project.gitStatus === "DISCONNECTED" ? "Disconnected" : "Connected"}
+              </dd>
               <dt className="text-slate-500">Production branch</dt>
               <dd className="font-mono text-white">{project.branch}</dd>
               <dt className="text-slate-500">Framework</dt>

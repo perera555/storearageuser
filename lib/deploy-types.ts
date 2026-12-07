@@ -44,6 +44,8 @@ export type DeployProject = {
   nodeVersion: string;
   autoDeploy: boolean;
   productionDeploymentId: string | null;
+  gitStatus?: "CONNECTED" | "DISCONNECTED" | "SUSPENDED";
+  gitStatusReason?: string | null;
   createdAt: string;
   latestDeployment?: Deployment | null;
 };
@@ -63,7 +65,7 @@ export type Repo = { id: string; fullName: string; private: boolean; defaultBran
 export type LogLine = { id: number; createdAt: string; stream: string; line: string };
 export type EnvVar = { id: string; key: string; targets: string[]; updatedAt: string; value: string };
 export type Domain = { id: string; hostname: string; verified: boolean; dns: { type: string; name: string; value: string }[] };
-export type GitHubStatus = { configured: boolean; deploymentsEnabled?: boolean; connected: boolean; account: { login: string; type: string } | null; manageUrl: string | null };
+export type GitHubStatus = { configured: boolean; deploymentsEnabled?: boolean; connected: boolean; suspended?: boolean; account: { login: string; type: string } | null; manageUrl: string | null };
 
 export const FRAMEWORKS: Record<string, string> = { nextjs: "Next.js", vite: "Vite", react: "React", node: "Node.js", static: "Static website" };
 export const TERMINAL: DeploymentStatus[] = ["READY", "FAILED", "CANCELED"];

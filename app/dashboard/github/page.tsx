@@ -27,7 +27,10 @@ export default async function GitHubPage({ searchParams }: PageProps<"/dashboard
         <div className="min-w-0 flex-1">
           {s?.connected ? (
             <>
-              <p className="font-semibold text-white">Connected to {s.account?.login}</p>
+              <p className="font-semibold text-white">
+                Connected to {s.account?.login}
+                {s.suspended && <span className="ml-2 rounded-full bg-rose-400/10 px-2 py-0.5 text-xs text-rose-300">Suspended on GitHub</span>}
+              </p>
               <p className="text-sm text-slate-400">{s.account?.type === "Organization" ? "Organization" : "Personal account"} · choose which repositories STORLYTIC can access on GitHub.</p>
             </>
           ) : (

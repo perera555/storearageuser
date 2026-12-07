@@ -48,7 +48,11 @@ export default async function ProjectsPage() {
                     <h3 className="truncate font-semibold text-white">{p.name}</h3>
                     <p className="truncate text-xs text-slate-400">{p.hostname && p.url ? p.hostname : p.repoFullName ? "Not live yet" : "No repository"}</p>
                   </div>
-                  {d && <StatusBadge status={d.status} />}
+                  {p.repoFullName && p.gitStatus && p.gitStatus !== "CONNECTED" ? (
+                    <span className="rounded-full bg-rose-400/10 px-2.5 py-0.5 text-[11px] font-semibold text-rose-300 ring-1 ring-rose-400/25">{p.gitStatus === "SUSPENDED" ? "Git suspended" : "Git disconnected"}</span>
+                  ) : (
+                    d && <StatusBadge status={d.status} />
+                  )}
                 </div>
                 <div className="mt-4 space-y-1 text-xs text-slate-400">
                   {p.repoFullName && <p className="flex items-center gap-1.5 truncate"><IconGit className="size-3.5" /> {p.repoFullName}</p>}
