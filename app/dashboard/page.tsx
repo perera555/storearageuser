@@ -3,9 +3,15 @@ import { UsageMeter } from "@/components/meter";
 import { IconBolt, IconBox, IconFolder, IconGift, IconGlobe } from "@/components/icons";
 import { getWorkspace } from "@/lib/session";
 import { formatGb } from "@/lib/types";
+import { api } from "@/lib/api";
+import type { Deployment } from "@/lib/deploy-types";
+import { DeploymentRow } from "@/components/deploy-ui";
 
 export default async function Overview() {
   const { user, workspace, entitlements, usage, grant } = await getWorkspace();
+  const deps = await api<{ deployments: Deployment[]; counts: Record<string, number> }>("/api/deployments");
+  const recent = deps.ok ? deps.data.deployments.slice(0, 6) : [];
+  const counts = deps.ok ? deps.data.counts : {};
   const reset = new Date(workspace.usagePeriodReset).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
   return (
@@ -17,7 +23,7 @@ export default async function Overview() {
         </div>
         <div className="flex gap-3">
           <Link href="/dashboard/billing" className="btn-ghost">Upgrade capacity</Link>
-          <Link href="/dashboard/projects" className="btn-primary">New project</Link>
+          <Link href="/dashboard/new" className="btn-primary">Add New Project</Link>
         </div>
       </div>
 
@@ -45,6 +51,36 @@ export default async function Overview() {
         <UsageMeter label="Projects" meter={usage.projects} format={(n) => String(n)} icon={<IconFolder />} />
         <UsageMeter label="Build minutes (with hosting, soon)" meter={usage.buildMinutes} format={(n) => n.toLocaleString()} icon={<IconBolt />} />
       </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          ["Projects", usage.projects.used],
+          ["Live deployments", counts.READY ?? 0],
+          ["Building now", (counts.BUILDING ?? 0) + (counts.QUEUED ?? 0)],
+          ["Failed deployments", counts.FAILED ?? 0],
+        ].map(([k, v]) => (
+          <div key={k} className="card p-5">
+            <p className="text-xs uppercase tracking-wider text-slate-500">{k}</p>
+            <p className="mt-1.5 text-2xl font-semibold text-white">{v}</p>
+          </div>
+        ))}
+      </div>
+
+      <section className="card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <h2 className="font-semibold text-white">Recent deployments</h2>
+          <Link href="/dashboard/deployments" className="text-sm text-teal-300 hover:underline">View all</Link>
+        </div>
+        <div className="divide-y divide-line">
+          {recent.length ? (
+            recent.map((d) => <DeploymentRow key={d.id} d={d} showProject />)
+          ) : (
+            <div className="px-5 py-8 text-center text-sm text-slate-400">
+              No deployments yet. <Link href="/dashboard/new" className="text-teal-300 hover:underline">Import a Git repository</Link> to deploy your first website.
+            </div>
+          )}
+        </div>
+      </section>
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="card p-6 lg:col-span-2">
