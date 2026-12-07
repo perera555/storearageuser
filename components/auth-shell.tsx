@@ -14,7 +14,7 @@ export function AuthShell({ title, subtitle, children }: { title: string; subtit
             Your apps, files and media — <span className="text-gradient">one dashboard.</span>
           </h2>
           <ul className="mt-8 space-y-3 text-slate-300">
-            {["Free tier with real capacity", "Upgrade storage and transfer any time", "Clear usage meters, no surprise bills"].map((t) => (
+            {["15 GB of private file storage free", "Add more storage any time", "Clear limits, no surprise bills"].map((t) => (
               <li key={t} className="flex items-center gap-3">
                 <span className="grid size-6 place-items-center rounded-full bg-teal-400/15 text-teal-300">
                   <IconCheck className="size-3.5" />

@@ -41,9 +41,9 @@ export default async function Overview() {
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <UsageMeter label="Storage" meter={usage.storage} format={formatGb} icon={<IconBox />} />
-        <UsageMeter label="Transfer" meter={usage.transfer} format={formatGb} icon={<IconGlobe />} />
+        <UsageMeter label="Transfer (with hosting, soon)" meter={usage.transfer} format={formatGb} icon={<IconGlobe />} />
         <UsageMeter label="Projects" meter={usage.projects} format={(n) => String(n)} icon={<IconFolder />} />
-        <UsageMeter label="Build minutes" meter={usage.buildMinutes} format={(n) => n.toLocaleString()} icon={<IconBolt />} />
+        <UsageMeter label="Build minutes (with hosting, soon)" meter={usage.buildMinutes} format={(n) => n.toLocaleString()} icon={<IconBolt />} />
       </div>
 
       <div className="grid gap-4 lg:grid-cols-3">

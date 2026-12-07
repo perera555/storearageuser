@@ -10,18 +10,18 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "STORLYTIC Cloud — Deploy More. Store More.", template: "%s · STORLYTIC Cloud" },
   description:
-    "Deploy websites and apps, store files and media, and scale capacity from one dashboard. Free plan with 15 GB storage and 150 GB transfer — no card required.",
+    "Private cloud file storage with 15 GB free — no card required. App hosting and GitHub deployments are coming soon.",
   applicationName: "STORLYTIC Cloud",
-  keywords: ["cloud hosting", "free hosting", "file storage", "deploy Next.js", "web hosting", "STORLYTIC"],
+  keywords: ["STORLYTIC", "STORLYTIC Cloud", "cloud file storage", "free file storage", "private file storage"],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     siteName: "STORLYTIC Cloud",
     title: "STORLYTIC Cloud — Deploy More. Store More.",
-    description: "Hosting and storage with a generous free plan. Buy more only when you need it.",
+    description: "Private cloud file storage with 15 GB free. Hosting and deployments coming soon.",
     url: "/",
   },
-  twitter: { card: "summary", title: "STORLYTIC Cloud", description: "Hosting and storage with a generous free plan." },
+  twitter: { card: "summary", title: "STORLYTIC Cloud", description: "Private cloud file storage with 15 GB free." },
   robots: { index: true, follow: true },
   // Set GOOGLE_SITE_VERIFICATION to the code from Google Search Console.
   verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,

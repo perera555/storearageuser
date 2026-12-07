@@ -41,6 +41,8 @@ export function AddonShop({ addons, billing, disabled }: { addons: Addon[]; bill
       <div className="grid gap-3 md:grid-cols-3">
         {addons.map((a) => {
           const n = qty[a.key] ?? 1;
+          // Transfer and build minutes are only used by hosting, which is not live yet.
+          const soon = a.key !== "STORAGE";
           return (
             <div key={a.key} className="rounded-xl border border-line bg-white/[0.02] p-4">
               <div className="flex items-start justify-between gap-2">
@@ -65,8 +67,8 @@ export function AddonShop({ addons, billing, disabled }: { addons: Addon[]; bill
                     <option key={v} value={v}>×{v}</option>
                   ))}
                 </select>
-                <button disabled={pending || disabled} onClick={() => buy(a)} className="btn-primary h-10 flex-1">
-                  Buy ${a.priceUsd * n}/mo
+                <button disabled={pending || disabled || soon} onClick={() => buy(a)} className="btn-primary h-10 flex-1">
+                  {soon ? "Coming soon" : `Buy $${a.priceUsd * n}/mo`}
                 </button>
               </div>
             </div>

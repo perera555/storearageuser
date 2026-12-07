@@ -38,7 +38,7 @@ export default async function ProjectsPage() {
             <div className="card grid place-items-center px-6 py-16 text-center">
               <span className="grid size-12 place-items-center rounded-2xl bg-white/5 text-teal-300"><IconGit className="size-6" /></span>
               <h2 className="mt-4 font-semibold text-white">No projects yet</h2>
-              <p className="mt-1 max-w-xs text-sm text-slate-400">Create your first project and connect a GitHub repository to deploy it.</p>
+              <p className="mt-1 max-w-xs text-sm text-slate-400">Register a project now. GitHub deployments are coming soon — nothing is built or hosted yet.</p>
             </div>
           ) : (
             projects.map((p) => (
@@ -70,7 +70,7 @@ export default async function ProjectsPage() {
 
         <aside className="card h-fit p-6">
           <h2 className="font-semibold text-white">New project</h2>
-          <p className="mt-1 text-sm text-slate-400">Import a repository to deploy.</p>
+          <p className="mt-1 text-sm text-slate-400">Save a project and its repository. Deploying is coming soon.</p>
           <div className="mt-6">
             <CreateProjectForm disabled={full} />
           </div>

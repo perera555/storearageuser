@@ -72,7 +72,7 @@ export default async function BillingPage({ searchParams }: PageProps<"/dashboar
                 <span className="text-sm text-slate-500">/mo</span>
               </p>
               <ul className="mt-5 space-y-2 text-sm text-slate-300">
-                {[`${formatGb(p.storageGb)} storage`, `${formatGb(p.transferGb)} transfer`, `${p.projectLimit} projects`, `${p.buildMinutes.toLocaleString()} build min`].map((f) => (
+                {[`${formatGb(p.storageGb)} storage`, `${formatGb(p.transferGb)} transfer*`, `${p.projectLimit} projects*`, `${p.buildMinutes.toLocaleString()} build min*`].map((f) => (
                   <li key={f} className="flex items-center gap-2"><IconCheck className="size-4 text-teal-400" />{f}</li>
                 ))}
               </ul>
@@ -80,11 +80,12 @@ export default async function BillingPage({ searchParams }: PageProps<"/dashboar
           );
         })}
       </div>
+      <p className="-mt-4 text-xs text-slate-500">* Applies once app hosting launches (coming soon). File storage is available now.</p>
 
       <section className="card p-6">
         <h2 className="font-semibold text-white">Buy more capacity</h2>
         <p className="mt-1 text-sm text-slate-400">
-          Need a little more? Keep your plan and add extra storage, transfer or build minutes. Add-ons renew monthly and stack.
+          Need a little more? Keep your plan and add extra storage. Add-ons renew monthly and stack. Transfer and build-minute add-ons arrive with hosting.
         </p>
         <div className="mt-6">
           <AddonShop addons={addons ?? []} billing={billing} disabled={!billing && pending} />

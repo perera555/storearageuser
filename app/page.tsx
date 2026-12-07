@@ -6,27 +6,25 @@ import { api, SESSION_COOKIE } from "@/lib/api";
 import { formatGb, type Plan } from "@/lib/types";
 import { ADMIN_URL, SITE_URL } from "@/lib/site";
 
-const FEATURES = [
-  { icon: IconGit, title: "Git-based deploys", body: "Connect a GitHub repository and ship preview and production deployments from every push." },
-  { icon: IconBox, title: "Expandable storage", body: "Object storage with clear quotas. Add capacity in one click when your project grows." },
-  { icon: IconGlobe, title: "Global media delivery", body: "Serve images and files through a CDN, with image optimisation built in." },
-  { icon: IconDb, title: "Managed PostgreSQL", body: "Provision databases with backups and restore workflows alongside your apps." },
-  { icon: IconBolt, title: "Transparent usage", body: "Live meters for storage, transfer, projects and build minutes, with alerts at 70%, 85% and 95%." },
-  { icon: IconShield, title: "Secure by default", body: "Private buckets, signed URLs, isolated builds and workspace-level tenant isolation." },
-  { icon: IconGift, title: "Buy only what you need", body: "Stay on your plan and add +100 GB storage, +500 GB transfer or +1,000 build minutes as add-ons." },
-  { icon: IconCheck, title: "No surprise bills", body: "Hard limits instead of overage charges. You decide when to add capacity." },
-  { icon: IconBox, title: "File storage included free", body: "Upload, download and manage private files from your dashboard — 15 GB on the free plan." },
+// Only features marked "available" exist today. Everything else is labelled "Coming soon"
+// on the page and must not be described as available until it is built and tested.
+type Feature = { icon: typeof IconBox; title: string; body: string; available: boolean };
+const FEATURES: Feature[] = [
+  { icon: IconBox, title: "Private file storage", body: "Upload, download and manage files from your dashboard. Files are private and shared only through short-lived signed links.", available: true },
+  { icon: IconBolt, title: "Clear storage limits", body: "A live storage meter on your dashboard, with warnings at 70%, 85% and 95%. Hard limits — no overage charges.", available: true },
+  { icon: IconGift, title: "Buy more storage", body: "Stay on your plan and add +100 GB storage blocks, or move to a larger plan, when you need more.", available: true },
+  { icon: IconShield, title: "Workspace isolation", body: "Every account has its own workspace. Files and projects of one customer are never visible to another.", available: true },
+  { icon: IconGit, title: "GitHub deployments", body: "Connect a GitHub repository and deploy previews and production from every push.", available: false },
+  { icon: IconGlobe, title: "Image and video delivery", body: "Serve media through a global CDN with image resizing.", available: false },
+  { icon: IconDb, title: "Managed PostgreSQL", body: "Databases with backups, next to your apps.", available: false },
+  { icon: IconCheck, title: "Custom domains and SSL", body: "Use your own domain with automatic certificates.", available: false },
 ];
 
-// Published Vercel Hobby (free) limits, for comparison.
+// Only rows that can be checked against Vercel's published Hobby limits
+// (vercel.com/docs/limits, checked December 2026) and that STORLYTIC provides today.
 const COMPARE: { label: string; ours: (f: Plan) => string; vercel: string }[] = [
-  { label: "File storage", ours: (f) => formatGb(f.storageGb), vercel: "1 GB" },
-  { label: "Data transfer / month", ours: (f) => formatGb(f.transferGb), vercel: "100 GB" },
-  { label: "Projects", ours: (f) => String(f.projectLimit), vercel: "200" },
-  { label: "Build minutes / month", ours: (f) => f.buildMinutes.toLocaleString(), vercel: "Not offered as a quota" },
-  { label: "Buy more without changing plan", ours: () => "Yes — add-ons", vercel: "No — upgrade to a paid plan" },
-  { label: "Usage alerts", ours: () => "70%, 85% and 95%", vercel: "—" },
-  { label: "Card required", ours: () => "No", vercel: "No" },
+  { label: "File (object) storage", ours: (f) => formatGb(f.storageGb), vercel: "1 GB (Vercel Blob)" },
+  { label: "Card required to start", ours: () => "No", vercel: "No" },
 ];
 
 export default async function Home() {
@@ -51,7 +49,7 @@ export default async function Home() {
         ? [
             {
               "@type": "Product",
-              name: "STORLYTIC Cloud hosting",
+              name: "STORLYTIC Cloud",
               brand: { "@id": `${SITE_URL}/#org` },
               offers: plans.map((p) => ({ "@type": "Offer", name: p.name, price: p.priceUsd, priceCurrency: "USD", url: `${SITE_URL}/register` })),
             },
@@ -87,7 +85,7 @@ export default async function Home() {
 
       <section className="relative z-10 mx-auto max-w-6xl px-6 pb-24 pt-16 text-center md:pt-24">
         <span className="inline-flex items-center gap-2 rounded-full border border-teal-400/20 bg-teal-400/10 px-3.5 py-1 text-xs font-medium text-teal-200">
-          <IconGift className="size-3.5" /> Generous free tier — no card required
+          <IconGift className="size-3.5" /> 15 GB free file storage — no card required
         </span>
         <h1 className="mx-auto mt-7 max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight text-white md:text-7xl">
           Deploy more. Store more.
@@ -95,8 +93,8 @@ export default async function Home() {
           <span className="text-gradient">Scale with confidence.</span>
         </h1>
         <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-slate-400">
-          One platform to deploy websites and apps, store files and media, and grow capacity with clear, upgradeable
-          quotas — no surprise bills.
+          Store your files privately today with clear, upgradeable limits — no surprise bills. App hosting, GitHub
+          deployments and media delivery are coming soon.
         </p>
         <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <Link href={signedIn ? "/dashboard" : "/register"} className="btn-primary h-12 px-6 text-base">
@@ -108,10 +106,10 @@ export default async function Home() {
         {free && (
           <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line md:grid-cols-4">
             {[
-              [formatGb(free.storageGb), "storage free"],
-              [formatGb(free.transferGb), "transfer / month"],
-              [String(free.projectLimit), "projects"],
-              [free.buildMinutes.toLocaleString(), "build minutes"],
+              [formatGb(free.storageGb), "file storage free"],
+              ["500 MB", "per file"],
+              ["Private", "signed links only"],
+              ["$0", "no card required"],
             ].map(([v, l]) => (
               <div key={l} className="bg-navy/90 px-4 py-6">
                 <div className="text-2xl font-semibold text-white">{v}</div>
@@ -123,14 +121,25 @@ export default async function Home() {
       </section>
 
       <section id="features" className="relative z-10 mx-auto max-w-6xl px-6 py-20">
-        <h2 className="text-center text-3xl font-bold text-white md:text-4xl">Everything to ship and grow</h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-slate-400">Hosting, storage, delivery and data in one account.</p>
+        <h2 className="text-center text-3xl font-bold text-white md:text-4xl">What you get</h2>
+        <p className="mx-auto mt-3 max-w-xl text-center text-slate-400">
+          File storage is available now. Hosting, deployments, media delivery and databases are being built.
+        </p>
         <div className="mt-12 grid gap-5 md:grid-cols-3">
-          {FEATURES.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="card p-6 transition hover:border-blue-400/30">
-              <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-teal-400/20 text-teal-300">
-                <Icon className="size-5" />
-              </span>
+          {FEATURES.map(({ icon: Icon, title, body, available }) => (
+            <div key={title} className={`card p-6 transition hover:border-blue-400/30 ${available ? "" : "opacity-70"}`}>
+              <div className="flex items-start justify-between">
+                <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500/20 to-teal-400/20 text-teal-300">
+                  <Icon className="size-5" />
+                </span>
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ${
+                    available ? "bg-emerald-400/10 text-emerald-300 ring-emerald-400/25" : "bg-white/5 text-slate-400 ring-white/10"
+                  }`}
+                >
+                  {available ? "Available now" : "Coming soon"}
+                </span>
+              </div>
               <h3 className="mt-5 font-semibold text-white">{title}</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">{body}</p>
             </div>
@@ -141,10 +150,10 @@ export default async function Home() {
       {free && (
         <section id="compare" className="relative z-10 mx-auto max-w-4xl px-6 py-20">
           <h2 className="text-center text-3xl font-bold text-white md:text-4xl">
-            A free plan that gives you <span className="text-gradient">more</span>
+            More free <span className="text-gradient">file storage</span>
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-center text-slate-400">
-            Register and use STORLYTIC free. When you need more, buy a plan or an add-on.
+            Register and store files free. When you need more, upgrade your plan or add storage.
           </p>
           <div className="card mt-10 overflow-hidden">
             <table className="w-full text-left text-sm">
@@ -167,7 +176,8 @@ export default async function Home() {
             </table>
           </div>
           <p className="mt-4 text-center text-xs text-slate-500">
-            Vercel Hobby figures are taken from Vercel&apos;s published limits and may change. Vercel is a trademark of Vercel Inc.
+            Vercel Hobby figures are from Vercel&apos;s published limits (vercel.com/docs/limits, checked December 2026) and may
+            change. Vercel is a trademark of Vercel Inc.
           </p>
         </section>
       )}
@@ -200,17 +210,14 @@ export default async function Home() {
                     <span className="text-sm text-slate-500">/mo</span>
                   </div>
                   <ul className="mt-6 flex-1 space-y-2.5 text-sm text-slate-300">
-                    {[
-                      `${formatGb(p.storageGb)} storage`,
-                      `${formatGb(p.transferGb)} transfer / month`,
-                      `${p.projectLimit} projects`,
-                      `${p.buildMinutes.toLocaleString()} build minutes`,
-                    ].map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <IconCheck className="size-4 shrink-0 text-teal-400" /> {f}
-                      </li>
-                    ))}
+                    <li className="flex items-center gap-2">
+                      <IconCheck className="size-4 shrink-0 text-teal-400" /> {formatGb(p.storageGb)} file storage
+                    </li>
                   </ul>
+                  <p className="mt-4 text-[11px] leading-5 text-slate-500">
+                    With hosting (coming soon): {formatGb(p.transferGb)} transfer / mo, {p.projectLimit} projects,{" "}
+                    {p.buildMinutes.toLocaleString()} build min
+                  </p>
                   <Link href={signedIn ? "/dashboard/billing" : "/register"} className={`${featured ? "btn-primary" : "btn-ghost"} mt-6 w-full`}>
                     {p.priceUsd === 0 ? "Start free" : "Choose " + p.name}
                   </Link>
@@ -220,7 +227,8 @@ export default async function Home() {
           </div>
         )}
         <p className="mt-6 text-center text-xs text-slate-500">
-          Need more? Enterprise capacity is available on request. Prices in USD, excluding applicable taxes.
+          Prices in USD, excluding applicable taxes. Card payment is not live yet — paid upgrades are requested from your
+          dashboard and confirmed by our team. Hosting limits apply once hosting launches.
         </p>
       </section>
 

@@ -5,7 +5,7 @@ import { RegisterForm } from "./register-form";
 
 export const metadata: Metadata = {
   title: "Create account",
-  description: "Create a free STORLYTIC Cloud account: 15 GB storage, 150 GB transfer, 250 projects. No card required.",
+  description: "Create a free STORLYTIC Cloud account with 15 GB of private file storage. No card required.",
   alternates: { canonical: "/register" },
 };
 
